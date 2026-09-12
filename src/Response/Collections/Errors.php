@@ -6,7 +6,6 @@ namespace Academe\AuthorizeNet\Response\Collections;
  * Collection of transaction errors.
  */
 
-use Academe\AuthorizeNet\Request\Model\HostedPaymentSetting;
 use Academe\AuthorizeNet\Response\HasDataTrait;
 use Academe\AuthorizeNet\Response\Model\Error;
 use Academe\AuthorizeNet\AbstractCollection;

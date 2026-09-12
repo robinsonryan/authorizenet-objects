@@ -33,7 +33,7 @@ class Refund extends AuthCapture implements TransactionRequestInterface
         $this->setRefTransId($refTransId);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

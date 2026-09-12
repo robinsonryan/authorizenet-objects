@@ -11,16 +11,16 @@ use Academe\AuthorizeNet\AbstractModel;
 
 class BankAccount extends AbstractModel implements PaymentInterface
 {
-    const ACCOUNT_TYPE_CHECKING = 'checking';
-    const ACCOUNT_TYPE_SAVINGS = 'savings';
-    const ACCOUNT_TYPE_BUSINESSCHECKING = 'businessChecking';
+    public const ACCOUNT_TYPE_CHECKING = 'checking';
+    public const ACCOUNT_TYPE_SAVINGS = 'savings';
+    public const ACCOUNT_TYPE_BUSINESSCHECKING = 'businessChecking';
 
-    const ECHECK_TYPE_PPD = 'PPD';
-    const ECHECK_TYPE_WEB = 'WEB';
-    const ECHECK_TYPE_CCD = 'CCD';
-    const ECHECK_TYPE_TEL = 'TEL';
-    const ECHECK_TYPE_ARC = 'ARC';
-    const ECHECK_TYPE_BOC = 'BOC';
+    public const ECHECK_TYPE_PPD = 'PPD';
+    public const ECHECK_TYPE_WEB = 'WEB';
+    public const ECHECK_TYPE_CCD = 'CCD';
+    public const ECHECK_TYPE_TEL = 'TEL';
+    public const ECHECK_TYPE_ARC = 'ARC';
+    public const ECHECK_TYPE_BOC = 'BOC';
 
     // Masking character for account number and routing number.
     protected $masking_character = 'X';
@@ -41,7 +41,7 @@ class BankAccount extends AbstractModel implements PaymentInterface
         parent::__construct();
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

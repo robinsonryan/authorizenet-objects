@@ -8,10 +8,10 @@ namespace Academe\AuthorizeNet\Request;
 
 use Academe\AuthorizeNet\Auth\MerchantAuthentication;
 
-class UpdateSplitTenderGroup extends AbstractModel
+class UpdateSplitTenderGroup extends AbstractRequest
 {
-    const SPLIT_TENDER_STATUS_VOIDED = 'voided';
-    const SPLIT_TENDER_STATUS_COMPLETED = 'completed';
+    public const SPLIT_TENDER_STATUS_VOIDED = 'voided';
+    public const SPLIT_TENDER_STATUS_COMPLETED = 'completed';
 
     protected $splitTenderId;
     protected $splitTenderStatus;
@@ -26,7 +26,7 @@ class UpdateSplitTenderGroup extends AbstractModel
         $this->setSplitTenderId($splitTenderId);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

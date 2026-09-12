@@ -7,14 +7,14 @@ namespace Academe\AuthorizeNet\ServerRequest\Payload;
  */
 
 use PHPUnit\Framework\TestCase;
-
-use GuzzleHttp\Exception\ClientException;
-use Academe\AuthorizeNet\Response\Model\TransactionResponse;
+use Academe\AuthorizeNet\Tests\Support\AssertsArraySubset;
 use Academe\AuthorizeNet\ServerRequest\Model\Profile;
 
 class SubscriptionTest extends TestCase
 {
-    public function setUp()
+    use AssertsArraySubset;
+
+    protected function setUp(): void
     {
     }
 

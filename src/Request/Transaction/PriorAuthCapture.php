@@ -33,7 +33,7 @@ class PriorAuthCapture extends AbstractModel implements TransactionRequestInterf
         $this->setRefTransId($refTransId);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

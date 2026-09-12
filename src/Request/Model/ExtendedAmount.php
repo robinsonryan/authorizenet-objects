@@ -6,7 +6,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  *
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
 use Academe\AuthorizeNet\AmountInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
@@ -17,7 +16,7 @@ class ExtendedAmount extends AbstractModel
     protected $description;
 
     public function __construct(
-        AmountInterface $amount = null,
+        ?AmountInterface $amount = null,
         $name = null,
         $description = null
     ) {
@@ -28,7 +27,7 @@ class ExtendedAmount extends AbstractModel
         $this->setDescription($description);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 
@@ -54,7 +53,7 @@ class ExtendedAmount extends AbstractModel
             || $this->hasDescription();
     }
 
-    protected function setAmount(AmountInterface $value = null)
+    protected function setAmount(?AmountInterface $value = null)
     {
         $this->amount = $value;
     }

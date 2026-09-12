@@ -24,7 +24,7 @@ class CustomerPaymentProfile extends AbstractModel
         $this->setCustomerType($this->getDataValue('customerType'));
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'id' => $this->getId(),

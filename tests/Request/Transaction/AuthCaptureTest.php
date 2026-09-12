@@ -7,8 +7,6 @@ namespace Academe\AuthorizeNet\Request\Transaction;
  */
 
 use PHPUnit\Framework\TestCase;
-
-use GuzzleHttp\Exception\ClientException;
 use Academe\AuthorizeNet\Amount\Amount;
 use Academe\AuthorizeNet\Payment\CreditCard;
 use Academe\AuthorizeNet\Request\Model\Order;
@@ -29,7 +27,7 @@ class AuthCaptureTest extends TestCase
 {
     protected $transaction;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $amount = new Amount('GBP', 123);
         $this->transaction = new AuthCapture($amount);

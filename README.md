@@ -1,10 +1,24 @@
 # PHP Value Objects for Authorize.Net
 
-[![Build Status](https://travis-ci.org/academe/authorizenet-objects.svg?branch=master)](https://travis-ci.org/academe/authorizenet-objects)
-[![Latest Stable Version](https://poser.pugx.org/academe/authorizenet-objects/v/stable)](https://packagist.org/packages/academe/authorizenet-objects)
-[![Total Downloads](https://poser.pugx.org/academe/authorizenet-objects/downloads)](https://packagist.org/packages/academe/authorizenet-objects)
-[![Latest Unstable Version](https://poser.pugx.org/academe/authorizenet-objects/v/unstable)](https://packagist.org/packages/academe/authorizenet-objects)
-[![License](https://poser.pugx.org/academe/authorizenet-objects/license)](https://packagist.org/packages/academe/authorizenet-objects)
+[![License](https://poser.pugx.org/robinsonryan/authorizenet-objects/license)](https://packagist.org/packages/robinsonryan/authorizenet-objects)
+
+## First-party fork
+
+This is a fork of [academe/authorizenet-objects](https://github.com/academe/authorizenet-objects),
+whose last release was in 2019. It exists to support
+[robinsonryan/omnipay-authorizenetapi](https://github.com/robinsonryan/omnipay-authorizenetapi)
+on PHP 8.2 - 8.4:
+
+* Every `jsonSerialize()` declares `: mixed`, and the collection classes
+  declare their `Countable` / `IteratorAggregate` / `ArrayAccess` return
+  types, so the package raises no deprecations under `error_reporting=E_ALL`.
+* The Customer Information Manager (CIM) message classes now work.
+  `CreateCustomerProfile`, `CreateCustomerPaymentProfile`, `Profile` and
+  `PaymentProfile` each had a fatal or a silently-dropped field; see
+  CHANGELOG.md.
+
+The PSR-4 namespace `Academe\AuthorizeNet\` is unchanged, so this is a
+drop-in replacement.
 
 The aim of this pacjage is to model, as value objects, all the data structures
 defined here:

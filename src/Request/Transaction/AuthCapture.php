@@ -64,7 +64,7 @@ class AuthCapture extends AbstractModel implements TransactionRequestInterface
         $this->setAmount($amount);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

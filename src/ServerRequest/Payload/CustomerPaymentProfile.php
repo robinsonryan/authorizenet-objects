@@ -6,8 +6,6 @@ namespace Academe\AuthorizeNet\ServerRequest\Payload;
  * The payment profile notification payload.
  */
 
-use Academe\AuthorizeNet\Response\HasDataTrait;
-use Academe\AuthorizeNet\AbstractModel;
 use Academe\AuthorizeNet\ServerRequest\AbstractPayload;
 
 class CustomerPaymentProfile extends AbstractPayload
@@ -23,7 +21,7 @@ class CustomerPaymentProfile extends AbstractPayload
         $this->customerType = $this->getDataValue('customerType');
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = parent::jsonSerialize();
 

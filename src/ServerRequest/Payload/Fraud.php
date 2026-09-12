@@ -6,7 +6,6 @@ namespace Academe\AuthorizeNet\ServerRequest\Payload;
  * The payment notification payload.
  */
 
-use Academe\AuthorizeNet\ServerRequest\Payload\Payment;
 use Academe\AuthorizeNet\ServerRequest\Collections\FraudList;
 
 class Fraud extends Payment
@@ -27,7 +26,7 @@ class Fraud extends Payment
         }
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = parent::jsonSerialize();
 

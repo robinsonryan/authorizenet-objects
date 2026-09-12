@@ -7,9 +7,7 @@ namespace Academe\AuthorizeNet\ServerRequest;
  */
 
 use PHPUnit\Framework\TestCase;
-
-use GuzzleHttp\Exception\ClientException;
-use Academe\AuthorizeNet\Response\Model\TransactionResponse;
+use Academe\AuthorizeNet\Tests\Support\AssertsArraySubset;
 use Academe\AuthorizeNet\ServerRequest\Payload\Payment;
 use Academe\AuthorizeNet\ServerRequest\Payload\CustomerPaymentProfile;
 use Academe\AuthorizeNet\ServerRequest\Payload\Fraud;
@@ -19,7 +17,9 @@ use Academe\AuthorizeNet\ServerRequest\Payload\Unknown;
 
 class NotificationTest extends TestCase
 {
-    public function setUp()
+    use AssertsArraySubset;
+
+    protected function setUp(): void
     {
     }
 

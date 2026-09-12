@@ -7,7 +7,6 @@ namespace Academe\AuthorizeNet\Request;
  */
 
 use Academe\AuthorizeNet\Auth\MerchantAuthentication;
-use Academe\AuthorizeNet\AbstractModel;
 use Academe\AuthorizeNet\Request\Model\Profile;
 
 class CreateCustomerProfile extends AbstractRequest
@@ -16,14 +15,12 @@ class CreateCustomerProfile extends AbstractRequest
      * How the card or bank details are validated when setting
      * up the payment profile.
      */
-    const VALIDATION_MODE_NONE = 'none';
-    const VALIDATION_MODE_TESTMODE = 'testMode';
-    const VALIDATION_MODE_LIVEMODE = 'liveMode';
+    public const VALIDATION_MODE_NONE = 'none';
+    public const VALIDATION_MODE_TESTMODE = 'testMode';
+    public const VALIDATION_MODE_LIVEMODE = 'liveMode';
 
     protected $refId;
     protected $profile;
-    // List of shipto addresses, or maybe just one (docs look wrong).
-    protected $shipToList;
     protected $validationMode;
 
     public function __construct(
@@ -32,10 +29,10 @@ class CreateCustomerProfile extends AbstractRequest
     ) {
         parent::__construct($merchantAuthentication);
 
-        $this->setCustomerProfile($customerProfile);
+        $this->setProfile($customerProfile);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 
@@ -46,12 +43,8 @@ class CreateCustomerProfile extends AbstractRequest
             $data['refId'] = $this->getRefId();
         }
 
-        if ($this->hasCustomerProfile()) {
+        if ($this->hasProfile()) {
             $data['profile'] = $this->getProfile();
-        }
-
-        if ($this->hasShipToList()) {
-            $data['shipToList'] = $this->getShipToList();
         }
 
         if ($this->hasValidationMode()) {
@@ -68,15 +61,9 @@ class CreateCustomerProfile extends AbstractRequest
         $this->refId = $value;
     }
 
-    protected function setProfile($value)
+    protected function setProfile(Profile $value)
     {
         $this->profile = $value;
-    }
-
-    // One address or a collection? Docs are ambiguous.
-    protected function setShipToList(TBC $value)
-    {
-        $this->shipToList = $value;
     }
 
     protected function setValidationMode($value)

@@ -6,8 +6,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  *
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
-use Academe\AuthorizeNet\PaymentInterface;
 use Academe\AuthorizeNet\AmountInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
@@ -16,11 +14,11 @@ class Surcharge extends AbstractModel
     protected $amount;
     protected $description;
 
-    public function __construct(AmountInterface $amount = null, $description = null)
+    public function __construct(?AmountInterface $amount = null, $description = null)
     {
         parent::__construct();
 
-        if ($amount!== null) {
+        if ($amount !== null) {
             $this->setAmount($amount);
         }
 
@@ -32,7 +30,7 @@ class Surcharge extends AbstractModel
         return $this->hasAmount() || $this->hasDescription();
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

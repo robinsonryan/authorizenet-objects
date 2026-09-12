@@ -5,8 +5,6 @@ namespace Academe\AuthorizeNet\ServerRequest\Payload;
 /**
  * The subscription notification payload.
  */
-
-use Academe\AuthorizeNet\ServerRequest\Payload\Payment;
 use Academe\AuthorizeNet\ServerRequest\Model\Profile;
 use Academe\AuthorizeNet\ServerRequest\AbstractPayload;
 
@@ -33,7 +31,7 @@ class Subscription extends AbstractPayload
         }
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = parent::jsonSerialize();
 

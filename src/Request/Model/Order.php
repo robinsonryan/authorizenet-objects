@@ -6,8 +6,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  *
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
-use Academe\AuthorizeNet\PaymentInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class Order extends AbstractModel
@@ -28,7 +26,7 @@ class Order extends AbstractModel
         return $this->hasInvoiceNumber() || $this->hasDescription();
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

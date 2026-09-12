@@ -28,7 +28,7 @@ class PrePaidCard extends AbstractModel
         $this->setBalanceOnCard($this->getDataValue('balanceOnCard'));
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'requestedAmount' => $this->getRequestedAmount(),

@@ -10,7 +10,6 @@ namespace Academe\AuthorizeNet\Request;
 
 use Academe\AuthorizeNet\Request\Model\PaymentProfile;
 use Academe\AuthorizeNet\Auth\MerchantAuthentication;
-use Academe\AuthorizeNet\Request\AbstractRequest;
 
 class CreateCustomerPaymentProfile extends AbstractRequest
 {
@@ -19,9 +18,9 @@ class CreateCustomerPaymentProfile extends AbstractRequest
      * up the payment profile.
      * Also defined in CreateCustomerProfile
      */
-    const VALIDATION_MODE_NONE = 'none';
-    const VALIDATION_MODE_TESTMODE = 'testMode';
-    const VALIDATION_MODE_LIVEMODE = 'liveMode';
+    public const VALIDATION_MODE_NONE = 'none';
+    public const VALIDATION_MODE_TESTMODE = 'testMode';
+    public const VALIDATION_MODE_LIVEMODE = 'liveMode';
 
     protected $refId;
     protected $customerProfileId;
@@ -34,9 +33,11 @@ class CreateCustomerPaymentProfile extends AbstractRequest
         PaymentProfile $paymentProfile
     ) {
         parent::__construct($merchantAuthentication);
+
+        $this->setPaymentProfile($paymentProfile);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

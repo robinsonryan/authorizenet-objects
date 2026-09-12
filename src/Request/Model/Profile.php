@@ -8,7 +8,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  */
 
 use Academe\AuthorizeNet\Request\Collections\PaymentProfiles;
-use Academe\AuthorizeNet\TransactionRequestInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class Profile extends AbstractModel
@@ -24,13 +23,13 @@ class Profile extends AbstractModel
         parent::__construct();
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 
         // Not convinced this is the check we need, but it goes with
         // the documentation.
-        if (! $this->hasMerchantCustomerId() && ! $this->hasDescription() && ! $this->Email()) {
+        if (! $this->hasMerchantCustomerId() && ! $this->hasDescription() && ! $this->hasEmail()) {
             throw new \InvalidArgumentException(sprintf(
                 'At least one of merchantCustomerId, description and email must be set; none are set'
             ));

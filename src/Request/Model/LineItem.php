@@ -6,7 +6,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  *
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
 use Academe\AuthorizeNet\AmountInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
@@ -24,7 +23,7 @@ class LineItem extends AbstractModel
         $name = null,
         $description = null,
         $quantity = null,
-        AmountInterface $unitPrice = null,
+        ?AmountInterface $unitPrice = null,
         $taxable = null
     ) {
         parent::__construct();
@@ -37,7 +36,7 @@ class LineItem extends AbstractModel
         $this->setTaxable($taxable);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 
@@ -105,7 +104,7 @@ class LineItem extends AbstractModel
         $this->quantity = $value;
     }
 
-    protected function setUnitPrice(AmountInterface $value = null)
+    protected function setUnitPrice(?AmountInterface $value = null)
     {
         $this->unitPrice = $value;
     }

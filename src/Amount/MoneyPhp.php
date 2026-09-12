@@ -55,7 +55,7 @@ class MoneyPhp extends AbstractModel implements AmountInterface
         }
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return $this->getFormatted();
     }

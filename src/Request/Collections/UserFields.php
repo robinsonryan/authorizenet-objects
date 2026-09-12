@@ -20,7 +20,7 @@ class UserFields extends AbstractCollection
     /**
      * The array of userFields needs to be wrapped by a single userField element.
      */
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = parent::jsonSerialize();
 

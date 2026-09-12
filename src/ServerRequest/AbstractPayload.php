@@ -21,18 +21,18 @@ abstract class AbstractPayload extends AbstractModel
     /**
      * The contents of the payload.
      */
-    const ENTITY_NAME_TRANSACTION = 'transaction';
-    const ENTITY_NAME_CUSTOMERPROFILE = 'customerProfile';
-    const ENTITY_NAME_CUSTOMERPAYMENTPROFILE = 'customerPaymentProfile';
-    const ENTITY_NAME_SUBSCRIPTION = 'subscription';
+    public const ENTITY_NAME_TRANSACTION = 'transaction';
+    public const ENTITY_NAME_CUSTOMERPROFILE = 'customerProfile';
+    public const ENTITY_NAME_CUSTOMERPAYMENTPROFILE = 'customerPaymentProfile';
+    public const ENTITY_NAME_SUBSCRIPTION = 'subscription';
 
     /**
      * The original ID that the id represents.
      */
-    const ID_NAME_TRANSACTION = 'transId';
-    const ID_NAME_CUSTOMERPROFILE = 'customerProfileId';
-    const ID_NAME_CUSTOMERPAYMENTPROFILE = 'customerPaymentProfileId';
-    const ID_NAME_SUBSCRIPTION = 'subscriptionId';
+    public const ID_NAME_TRANSACTION = 'transId';
+    public const ID_NAME_CUSTOMERPROFILE = 'customerProfileId';
+    public const ID_NAME_CUSTOMERPAYMENTPROFILE = 'customerPaymentProfileId';
+    public const ID_NAME_SUBSCRIPTION = 'subscriptionId';
 
     /**
      * Two properties shared by all payloads.
@@ -58,7 +58,7 @@ abstract class AbstractPayload extends AbstractModel
         $this->id = $value;
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'entityName' => $this->entityName,
