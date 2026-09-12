@@ -22,7 +22,7 @@ class OpaqueData extends AbstractModel implements PaymentInterface
         $this->setDataValue($dataValue);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'dataDescriptor' => $this->getDataDescriptor(),

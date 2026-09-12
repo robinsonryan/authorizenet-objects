@@ -8,8 +8,6 @@ namespace Academe\AuthorizeNet\Request;
 
 use Academe\AuthorizeNet\Auth\MerchantAuthentication;
 use Academe\AuthorizeNet\TransactionRequestInterface;
-use Academe\AuthorizeNet\AbstractModel;
-use Academe\AuthorizeNet\Request\Model\Profile;
 use Academe\AuthorizeNet\Request\Collections\HostedPaymentSettings;
 
 class GetHostedPaymentPage extends AbstractRequest
@@ -27,7 +25,7 @@ class GetHostedPaymentPage extends AbstractRequest
         $this->setTransactionRequest($transactionRequest);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

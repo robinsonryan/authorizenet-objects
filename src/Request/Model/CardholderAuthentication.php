@@ -6,7 +6,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  *
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class CardholderAuthentication extends AbstractModel
@@ -32,7 +31,7 @@ class CardholderAuthentication extends AbstractModel
      * must be URL encoded. The API example code does not give any examples of this,
      * so it's unclear if it really needs to be done.
      */
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

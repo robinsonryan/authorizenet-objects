@@ -6,33 +6,32 @@ namespace Academe\AuthorizeNet\Request\Model;
  *
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class Retail extends AbstractModel
 {
-    const MARKET_TYPE_ECOMMERCE = 0;
-    const MARKET_TYPE_MOTO = 1;
-    const MARKET_TYPE_RETAIL = 2;
+    public const MARKET_TYPE_ECOMMERCE = 0;
+    public const MARKET_TYPE_MOTO = 1;
+    public const MARKET_TYPE_RETAIL = 2;
 
     // Unknown
-    const DEVICE_TYPE_UNKNOWN = 1;
+    public const DEVICE_TYPE_UNKNOWN = 1;
     // Unattended Terminal
-    const DEVICE_TYPE_UNATTENDED = 2;
+    public const DEVICE_TYPE_UNATTENDED = 2;
     // Self Service Terminal
-    const DEVICE_TYPE_SELF_SERVICE = 3;
+    public const DEVICE_TYPE_SELF_SERVICE = 3;
     // Electronic Cash Register
-    const DEVICE_TYPE_CASH_REGISTER = 4;
+    public const DEVICE_TYPE_CASH_REGISTER = 4;
     // Personal Computer-Based Terminal
-    const DEVICE_TYPE_PC = 5;
+    public const DEVICE_TYPE_PC = 5;
     // Wireless POS
-    const DEVICE_TYPE_WIRELESS_POS = 7;
+    public const DEVICE_TYPE_WIRELESS_POS = 7;
     // Website
-    const DEVICE_TYPE_WEBSITE = 8;
+    public const DEVICE_TYPE_WEBSITE = 8;
     // Dial Terminal
-    const DEVICE_TYPE_DIAL = 9;
+    public const DEVICE_TYPE_DIAL = 9;
     // Virtual Terminal
-    const DEVICE_TYPE_VIRTUAL = 10;
+    public const DEVICE_TYPE_VIRTUAL = 10;
 
     protected $marketType;
     protected $deviceType;
@@ -50,7 +49,7 @@ class Retail extends AbstractModel
         $this->setCustomerSignature($customerSignature);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

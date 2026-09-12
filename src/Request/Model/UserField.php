@@ -6,8 +6,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  *
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
-use Academe\AuthorizeNet\AmountInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class UserField extends AbstractModel
@@ -25,7 +23,7 @@ class UserField extends AbstractModel
         $this->setValue($value);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

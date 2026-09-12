@@ -2,7 +2,6 @@
 
 namespace Academe\AuthorizeNet\Request\Transaction;
 
-use GuzzleHttp\Exception\ClientException;
 use PHPUnit\Framework\TestCase;
 use Academe\AuthorizeNet\Amount\Amount;
 use Academe\AuthorizeNet\Request\Model\Order;
@@ -11,7 +10,7 @@ class PriorAuthCaptureTest extends TestCase
 {
     protected $transaction;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $amount = new Amount('GBP', 123);
         $this->transaction = new PriorAuthCapture($amount, 'REF123');

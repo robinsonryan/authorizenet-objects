@@ -32,7 +32,7 @@ class MerchantAuthentication extends AbstractModel
         $this->setTransactionKey($transactionKey);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'name' => $this->name,

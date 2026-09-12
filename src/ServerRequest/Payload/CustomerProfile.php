@@ -5,8 +5,6 @@ namespace Academe\AuthorizeNet\ServerRequest\Payload;
 /**
  * The customer profile notification payload.
  */
-
-use Academe\AuthorizeNet\ServerRequest\Payload\Payment;
 use Academe\AuthorizeNet\ServerRequest\Model\Profile;
 use Academe\AuthorizeNet\ServerRequest\Collections\CustomerPaymentProfiles;
 use Academe\AuthorizeNet\ServerRequest\AbstractPayload;
@@ -32,7 +30,7 @@ class CustomerProfile extends AbstractPayload
         }
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = parent::jsonSerialize();
 
@@ -71,8 +69,8 @@ class CustomerProfile extends AbstractPayload
     /**
      *
      */
-    protected function setPaymentProfiles(PaymentProfiles $value)
+    protected function setPaymentProfiles(CustomerPaymentProfiles $value)
     {
-        $this->profile = $value;
+        $this->paymentProfiles = $value;
     }
 }

@@ -24,7 +24,7 @@ class FraudItem extends AbstractModel
         $this->setFraudAction($this->getDataValue('fraudAction'));
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'fraudFilter' => $this->getFraudFilter(),

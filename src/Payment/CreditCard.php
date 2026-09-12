@@ -24,7 +24,7 @@ class CreditCard extends AbstractModel implements PaymentInterface
         $this->setCardCode($cardCode);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'cardNumber' => $this->getCardNumber(),

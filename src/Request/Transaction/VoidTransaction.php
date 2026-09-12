@@ -26,7 +26,7 @@ class VoidTransaction extends AbstractModel implements TransactionRequestInterfa
         $this->setRefTransId($refTransId);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

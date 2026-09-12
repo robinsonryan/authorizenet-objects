@@ -20,7 +20,7 @@ class HostedPaymentSettings extends AbstractCollection
     /**
      * The array of transaction settings needs to be wrapped by a single setting element.
      */
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = parent::jsonSerialize();
 

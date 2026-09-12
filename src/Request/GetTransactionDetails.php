@@ -26,7 +26,7 @@ class GetTransactionDetails extends AbstractRequest
         $this->setTransId($transId);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

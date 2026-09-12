@@ -26,7 +26,7 @@ class Message extends AbstractModel
         $this->setText($this->getDataValue('text'));
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'code' => $this->getCode(),

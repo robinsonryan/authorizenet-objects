@@ -23,7 +23,7 @@ class Track1 extends AbstractModel implements PaymentInterface
         $this->setTrack($track);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return [
             $this->trackName => $this->getTrack(),

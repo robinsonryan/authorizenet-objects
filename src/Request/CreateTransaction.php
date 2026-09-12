@@ -25,7 +25,7 @@ class CreateTransaction extends AbstractRequest
         $this->setTransactionRequest($transactionRequest);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

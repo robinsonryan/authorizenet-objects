@@ -15,21 +15,21 @@ class SplitTenderPayment extends AbstractModel
 
     // TODO: Most of these constants will be defined elsewhere, so can be moved.
 
-    const ACCOUNT_TYPE_VISA             = 'Visa';
-    const ACCOUNT_TYPE_MASTERCARD       = 'Mastercard';
-    const ACCOUNT_TYPE_DISCOVER         = 'Discover';
-    const ACCOUNT_TYPE_AMERICANEXPRESS  = 'AmericanExpress';
-    const ACCOUNT_TYPE_DINERSCLUB       = 'DinersClub';
-    const ACCOUNT_TYPE_JCB              = 'JCB';
+    public const ACCOUNT_TYPE_VISA             = 'Visa';
+    public const ACCOUNT_TYPE_MASTERCARD       = 'Mastercard';
+    public const ACCOUNT_TYPE_DISCOVER         = 'Discover';
+    public const ACCOUNT_TYPE_AMERICANEXPRESS  = 'AmericanExpress';
+    public const ACCOUNT_TYPE_DINERSCLUB       = 'DinersClub';
+    public const ACCOUNT_TYPE_JCB              = 'JCB';
 
     /**
      * The overall transaction response codes.
      * PEDNING is "Held for Review".
      */
-    const RESPONSE_CODE_APPROVED    = 1;
-    const RESPONSE_CODE_DECLINED    = 2;
-    const RESPONSE_CODE_ERROR       = 3;
-    const RESPONSE_CODE_PENDING     = 4;
+    public const RESPONSE_CODE_APPROVED    = 1;
+    public const RESPONSE_CODE_DECLINED    = 2;
+    public const RESPONSE_CODE_ERROR       = 3;
+    public const RESPONSE_CODE_PENDING     = 4;
 
     protected $transId;
     protected $responseCode;
@@ -56,7 +56,7 @@ class SplitTenderPayment extends AbstractModel
         $this->setBalanceOnCard($this->getDataValue('balanceOnCard'));
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'transId' => $this->getTransId(),

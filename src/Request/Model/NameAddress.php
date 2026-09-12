@@ -6,7 +6,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  *
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class NameAddress extends AbstractModel
@@ -45,7 +44,7 @@ class NameAddress extends AbstractModel
         $this->setCountry($country);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

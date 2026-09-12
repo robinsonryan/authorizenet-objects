@@ -7,8 +7,6 @@ namespace Academe\AuthorizeNet\Request\Model;
  * more parameters.
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
-use Academe\AuthorizeNet\AmountInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class HostedPaymentSetting extends AbstractModel
@@ -16,16 +14,16 @@ class HostedPaymentSetting extends AbstractModel
     /**
      * @var Names of settings for the hosted payment page, with a common prefix removed
      */
-    const SETTING_NAME_RETURN_OPTIONS           = 'ReturnOptions';
-    const SETTING_NAME_BUTTON_OPTIONS           = 'ButtonOptions';
-    const SETTING_NAME_STYLE_OPTIONS            = 'StyleOptions';
-    const SETTING_NAME_PAYMENT_OPTIONS          = 'PaymentOptions';
-    const SETTING_NAME_SECURITY_OPTIONS         = 'SecurityOptions';
-    const SETTING_NAME_SHIPPING_ADDRESS_OPTIONS = 'ShippingAddressOptions';
-    const SETTING_NAME_BILLING_ADDRESS_OPTIONS  = 'BillingAddressOptions';
-    const SETTING_NAME_CUSTOMER_OPTIONS         = 'CustomerOptions';
-    const SETTING_NAME_ORDER_OPTIONS            = 'OrderOptions';
-    const SETTING_NAME_FRAME_COMMUNICATOR_URL   = 'FrameCommunicatorUrl';
+    public const SETTING_NAME_RETURN_OPTIONS           = 'ReturnOptions';
+    public const SETTING_NAME_BUTTON_OPTIONS           = 'ButtonOptions';
+    public const SETTING_NAME_STYLE_OPTIONS            = 'StyleOptions';
+    public const SETTING_NAME_PAYMENT_OPTIONS          = 'PaymentOptions';
+    public const SETTING_NAME_SECURITY_OPTIONS         = 'SecurityOptions';
+    public const SETTING_NAME_SHIPPING_ADDRESS_OPTIONS = 'ShippingAddressOptions';
+    public const SETTING_NAME_BILLING_ADDRESS_OPTIONS  = 'BillingAddressOptions';
+    public const SETTING_NAME_CUSTOMER_OPTIONS         = 'CustomerOptions';
+    public const SETTING_NAME_ORDER_OPTIONS            = 'OrderOptions';
+    public const SETTING_NAME_FRAME_COMMUNICATOR_URL   = 'FrameCommunicatorUrl';
 
     /**
      * @var Name of the setting with a common prefix removed
@@ -61,7 +59,7 @@ class HostedPaymentSetting extends AbstractModel
     /**
      * Serialize this object.
      */
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

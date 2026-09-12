@@ -6,7 +6,6 @@ namespace Academe\AuthorizeNet;
  *
  */
 
-use Academe\AuthorizeNet\AbstractModel;
 
 abstract class AbstractCollection extends AbstractModel implements
     \JsonSerializable,
@@ -37,7 +36,7 @@ abstract class AbstractCollection extends AbstractModel implements
     /**
      * @return int
      */
-    public function count()
+    public function count(): int
     {
         return count($this->items);
     }
@@ -56,7 +55,7 @@ abstract class AbstractCollection extends AbstractModel implements
         $this->items[] = $item;
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 
@@ -79,7 +78,7 @@ abstract class AbstractCollection extends AbstractModel implements
     /**
      * @return \ArrayIterator
      */
-    public function getIterator()
+    public function getIterator(): \ArrayIterator
     {
         return new \ArrayIterator($this->items);
     }
@@ -105,7 +104,7 @@ abstract class AbstractCollection extends AbstractModel implements
     // ArrayAccess methods
     //
 
-    public function offsetSet($offset, $value)
+    public function offsetSet($offset, $value): void
     {
         if (is_null($offset)) {
             $this->items[] = $value;
@@ -114,17 +113,17 @@ abstract class AbstractCollection extends AbstractModel implements
         }
     }
 
-    public function offsetExists($offset)
+    public function offsetExists($offset): bool
     {
         return isset($this->items[$offset]);
     }
 
-    public function offsetUnset($offset)
+    public function offsetUnset($offset): void
     {
         unset($this->items[$offset]);
     }
 
-    public function offsetGet($offset)
+    public function offsetGet($offset): mixed
     {
         return isset($this->items[$offset]) ? $this->items[$offset] : null;
     }

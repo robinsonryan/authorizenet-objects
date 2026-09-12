@@ -6,7 +6,6 @@ namespace Academe\AuthorizeNet\Response\Collections;
  * Collection of response messages, with an overall result code.
  */
 
-use Academe\AuthorizeNet\Request\Model\HostedPaymentSetting;
 use Academe\AuthorizeNet\Response\Model\TransactionMessage;
 use Academe\AuthorizeNet\Response\HasDataTrait;
 use Academe\AuthorizeNet\AbstractCollection;

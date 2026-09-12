@@ -6,8 +6,6 @@ namespace Academe\AuthorizeNet\ServerRequest\Payload;
  * The payment notification payload.
  */
 
-use Academe\AuthorizeNet\Response\HasDataTrait;
-use Academe\AuthorizeNet\AbstractModel;
 use Academe\AuthorizeNet\ServerRequest\AbstractPayload;
 use Academe\AuthorizeNet\Response\Model\TransactionResponse;
 
@@ -28,7 +26,7 @@ class Payment extends AbstractPayload
         $this->authAmount = $this->getDataValue('authAmount');
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = parent::jsonSerialize();
 

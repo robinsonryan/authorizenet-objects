@@ -8,7 +8,6 @@ namespace Academe\AuthorizeNet\Request\Transaction;
  * the fields that are interesting to CaptureOnly.
  */
 
-use GuzzleHttp\Exception\ClientException;
 use PHPUnit\Framework\TestCase;
 use Academe\AuthorizeNet\Amount\Amount;
 use Academe\AuthorizeNet\Payment\CreditCard;
@@ -19,7 +18,7 @@ class CaptureOnlyTest extends TestCase
 {
     protected $transaction;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $amount = new Amount('GBP', 123);
         $this->transaction = new CaptureOnly($amount, 'AUTH12');

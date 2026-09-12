@@ -20,7 +20,7 @@ class LineItems extends AbstractCollection
     /**
      * The array of lineItems needs to be wrapped by a single lineItem element.
      */
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = parent::jsonSerialize();
 

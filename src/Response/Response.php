@@ -21,8 +21,8 @@ class Response extends AbstractModel
     /**
      * Top-level response result code values.
      */
-    const RESULT_CODE_OK    = 'Ok';
-    const RESULT_CODE_ERROR = 'Error';
+    public const RESULT_CODE_OK    = 'Ok';
+    public const RESULT_CODE_ERROR = 'Error';
 
     protected $refId;
     protected $messages;
@@ -112,7 +112,7 @@ class Response extends AbstractModel
      * original form, but instead aims to collect all the data in the
      * class structure for logging.
      */
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'refId' => $this->getRefId(),

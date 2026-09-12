@@ -7,14 +7,12 @@ namespace Academe\AuthorizeNet\Amount;
  */
 
 use PHPUnit\Framework\TestCase;
-
 use Money\Money;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class MoneyPhpTest extends TestCase
 {
-    /**
-     * @dataProvider someFormats
-     */
+    #[DataProvider('someFormats')]
     public function testFormat($minorUnit, $expectedFormat)
     {
         $money = Money::GBP($minorUnit);
@@ -28,7 +26,7 @@ class MoneyPhpTest extends TestCase
      * Check the leading and traiing zeros especially, so all our monetary
      * amounts are formatted consistently.
      */
-    public function someFormats()
+    public static function someFormats()
     {
         return [
             [123,   '1.23'],

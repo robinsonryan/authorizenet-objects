@@ -26,7 +26,7 @@ class Profile extends AbstractModel
         $this->setCustomerShippingAddressId($this->getDataValue('customerShippingAddressId'));
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [
             'customerProfileId' => $this->getCustomerProfileId(),

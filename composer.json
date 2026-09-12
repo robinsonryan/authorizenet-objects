@@ -1,7 +1,7 @@
 {
-    "name": "academe/authorizenet-objects",
+    "name": "robinsonryan/authorizenet-objects",
     "type": "library",
-    "description": "Authorize.Net API Message Value Objects",
+    "description": "Authorize.Net API Message Value Objects - first-party fork of academe/authorizenet-objects, updated for PHP 8.2+",
     "keywords": [
         "authorize net",
         "authorize",
@@ -12,12 +12,18 @@
         "pay",
         "payment"
     ],
-    "homepage": "https://github.com/academe/authorizenet-objects",
+    "homepage": "https://github.com/robinsonryan/authorizenet-objects",
     "license": "MIT",
     "authors": [
         {
             "name": "Jason Judge",
-            "homepage": "https://github.com/judgej"
+            "homepage": "https://github.com/judgej",
+            "role": "Original author"
+        },
+        {
+            "name": "Ryan Robinson",
+            "email": "robinson.ryan@gmail.com",
+            "role": "Fork maintainer"
         }
     ],
     "autoload": {
@@ -26,19 +32,29 @@
         }
     },
     "require": {
-        "php": ">=5.6.0"
+        "php": "^8.2"
     },
     "require-dev": {
-        "phpunit/phpunit": "^5.7 || ^6.4 || ^7.0",
-        "squizlabs/php_codesniffer": "^3",
-        "moneyphp/money": "^3.0"
+        "phpunit/phpunit": "^11 || ^12",
+        "laravel/pint": "^1.18",
+        "moneyphp/money": "^3.3 || ^4.0"
     },
     "suggest": {
-        "moneyphp/money": "^3.0"
+        "moneyphp/money": "Required by the Amount\\MoneyPhp amount adapter"
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "0.x-dev"
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Academe\\AuthorizeNet\\Tests\\": "tests/"
         }
     }
 }

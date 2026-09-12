@@ -32,7 +32,7 @@ class Simple extends AbstractModel implements AmountInterface
         return null;
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return $this->getFormatted();
     }

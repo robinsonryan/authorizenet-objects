@@ -7,13 +7,12 @@ namespace Academe\AuthorizeNet\Request\Model;
  * See https://github.com/academe/authorizenet-objects/issues/10
  */
 
-use Academe\AuthorizeNet\TransactionRequestInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class Customer extends AbstractModel
 {
-    const CUSTOMER_TYPE_INDIVIDUAL = 'individual';
-    const CUSTOMER_TYPE_BUSINESS = 'business';
+    public const CUSTOMER_TYPE_INDIVIDUAL = 'individual';
+    public const CUSTOMER_TYPE_BUSINESS = 'business';
 
     protected $customerType;
     protected $id;
@@ -37,7 +36,7 @@ class Customer extends AbstractModel
         $this->setTaxId($taxId);
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
 

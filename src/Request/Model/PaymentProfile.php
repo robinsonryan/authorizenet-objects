@@ -7,15 +7,14 @@ namespace Academe\AuthorizeNet\Request\Model;
  * containng a CSV list of lists. Ouch.
  */
 
-use Academe\AuthorizeNet\Request\Model\NameAddress;
 use Academe\AuthorizeNet\PaymentInterface;
 use Academe\AuthorizeNet\AbstractModel;
 
 class PaymentProfile extends AbstractModel
 {
     // Also defined in the Customer class.
-    const CUSTOMER_TYPE_INDIVIDUAL = 'individual';
-    const CUSTOMER_TYPE_BUSINESS = 'business';
+    public const CUSTOMER_TYPE_INDIVIDUAL = 'individual';
+    public const CUSTOMER_TYPE_BUSINESS = 'business';
 
     // CHECKME: should this be two classes, one for defining a payment
     // profile definition, and the other for using a payment profile?
@@ -37,12 +36,24 @@ class PaymentProfile extends AbstractModel
         parent::__construct();
     }
 
-    public function jsonSerialize()
+    public function hasAny()
+    {
+        return $this->hasCustomerType()
+            || $this->hasBillTo()
+            || $this->hasPayment()
+            || $this->hasDefaultPaymentProfile()
+            || $this->hasPaymentProfileId()
+            || $this->hasCardCode();
+    }
+
+    public function jsonSerialize(): mixed
     {
         $data = [];
 
+        // customerPaymentProfileType names this customerType; it is the
+        // customer block, elsewhere, that calls the same thing "type".
         if ($this->hasCustomerType()) {
-            $data['type'] = $this->getCustomerType();
+            $data['customerType'] = $this->getCustomerType();
         }
 
         if ($this->hasBillTo()) {
@@ -60,11 +71,7 @@ class PaymentProfile extends AbstractModel
         }
 
         if ($this->hasDefaultPaymentProfile()) {
-            $defaultPaymentProfile = $this->getDefaultPaymentProfile();
-
-            if ($defaultPaymentProfile->hasAny()) {
-                $data['defaultPaymentProfile'] = $defaultPaymentProfile;
-            }
+            $data['defaultPaymentProfile'] = $this->getDefaultPaymentProfile();
         }
 
         if ($this->hasPaymentProfileId()) {
