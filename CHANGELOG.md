@@ -58,6 +58,11 @@ Customer Information Manager classes, none of which could be used at all:
 
 Other:
 
+- `Response\Model\TransactionResponse` read `refTransId` from the response and
+  assigned it to an undeclared `$refTransId`, while declaring `$refTransID`.
+  `getRefTransID()` therefore always returned null, and PHP 8.2 reported a
+  dynamic property. The gateway spells this field `refTransID` inside
+  `transactionResponse`; requests use `refTransId`.
 - `Request\UpdateSplitTenderGroup` extended `AbstractModel` while calling a
   parent constructor that takes a `MerchantAuthentication`; it now extends
   `Request\AbstractRequest`, which is what it was written against.

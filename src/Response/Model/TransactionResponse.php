@@ -245,7 +245,8 @@ class TransactionResponse extends AbstractModel
         $this->setCavvResultCode($this->getDataValue('cavvResultCode'));
 
         $this->setTransId($this->getDataValue('transId'));
-        $this->setRefTransId($this->getDataValue('refTransId'));
+        // transactionResponse spells it refTransID; requests use refTransId.
+        $this->setRefTransID($this->getDataValue('refTransID'));
         $this->setTransHash($this->getDataValue('transHash'));
 
         $this->setTestRequest($this->getDataValue('testRequest'));
@@ -286,7 +287,7 @@ class TransactionResponse extends AbstractModel
             'cvvResultCode' => $this->getCvvResultCode(),
             'cavvResultCode' => $this->getCavvResultCode(),
             'transId' => $this->getTransId(),
-            'refTransId' => $this->getRefTransId(),
+            'refTransID' => $this->getRefTransID(),
             'transHash' => $this->getTransHash(),
             'testRequest' => $this->getTestRequest(),
             'accountNumber' => $this->getAccountNumber(),
@@ -348,9 +349,9 @@ class TransactionResponse extends AbstractModel
         $this->transId = $value;
     }
 
-    protected function setRefTransId($value)
+    protected function setRefTransID($value)
     {
-        $this->refTransId = $value;
+        $this->refTransID = $value;
     }
 
     protected function setTransHash($value)
