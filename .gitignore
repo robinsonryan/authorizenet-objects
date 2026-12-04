@@ -5,3 +5,4 @@ composer.phar
 phpunit.xml
 .idea
 .phpunit.result.cache
+start.log
